@@ -10,7 +10,12 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  // Pinned time zone: the register page pre-selects the device's zone, and CI runners are on UTC.
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: 'retain-on-failure',
+    timezoneId: 'Asia/Dhaka',
+  },
   // Aria snapshots match exactly: an extra (e.g. untranslated) element fails, not only a changed one.
   expect: { toMatchAriaSnapshot: { children: 'deep-equal' } },
   projects: [
