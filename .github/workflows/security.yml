@@ -1,13 +1,11 @@
-# Secret scanning and dependency audit. Pushes and PRs scan only their new commits; the daily
-# scheduled run scans the full git history (gitleaks-action scans everything on non-push/PR events).
+# Secret scanning and dependency audit. Pushes and PRs scan only their new commits; a manual
+# workflow_dispatch run scans the full git history (gitleaks-action scans everything on non-push/PR events).
 name: Security
 
 on:
   push:
     branches: [dev, main]
   pull_request:
-  schedule:
-    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
