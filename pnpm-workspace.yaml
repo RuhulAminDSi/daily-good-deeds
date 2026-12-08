@@ -7,3 +7,11 @@ packages:
 onlyBuiltDependencies:
   - '@prisma/engines'
   - prisma
+
+# Force patched versions of vulnerable transitive deps that upstream packages pin exactly
+# (pnpm audit --audit-level high). Drop each entry once its parent ships the fix.
+overrides:
+  'cross-spawn@<7.1.1': ^7.1.1
+  'effect@<3.22.1': ^3.22.1
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
+  'zod@<4.6.6': 4.6.7
