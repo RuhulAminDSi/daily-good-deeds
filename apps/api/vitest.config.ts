@@ -15,6 +15,8 @@ export default defineConfig({
     globals: true,
     include: ['src/**/*.spec.ts', 'test/**/*.spec.ts'],
     globalSetup: ['test/global-setup.ts'],
+    // Integration tests make several round trips to a remote (Neon) database; 5s is too tight in CI.
+    testTimeout: 20_000,
   },
   // SWC emits the decorator metadata Nest's dependency injection needs (esbuild does not).
   plugins: [swc.vite({ module: { type: 'es6' } })],
